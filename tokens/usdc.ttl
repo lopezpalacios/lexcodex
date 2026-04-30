@@ -1,0 +1,14 @@
+@prefix lex:  <https://lexcodex.org/ontology#> .
+@prefix tok:  <https://lexcodex.org/token/> .
+@prefix iss:  <https://lexcodex.org/issuer/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+iss:circle a lex:Issuer ;
+    lex:issuedToken tok:usdc .
+
+tok:usdc a lex:Token ;
+    lex:tokenSymbol     "USDC" ;
+    lex:chain           "ethereum" ;
+    lex:contractAddress "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" ;
+    lex:launchedAt      "2018-09-26"^^xsd:date ;
+    lex:recordedAt      "2026-04-30T00:00:00Z"^^xsd:dateTime .

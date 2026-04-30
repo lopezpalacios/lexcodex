@@ -1,0 +1,156 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+
+<https://lexcodex.org/ontology>
+    a owl:Ontology ;
+    dcterms:title "lexcodex core ontology" ;
+    dcterms:license <https://opensource.org/licenses/MIT> ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:comment "Upper ontology for crypto-asset regulatory knowledge graph." .
+
+###  Jurisdictions & regulators  ###
+
+lex:Jurisdiction a owl:Class ;
+    rdfs:comment "A sovereign or supranational legal jurisdiction (state, union, federal level)." .
+
+lex:Regulator a owl:Class ;
+    rdfs:comment "A body empowered to issue, interpret, or enforce financial regulation." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty lex:operatesIn ;
+        owl:someValuesFrom lex:Jurisdiction ] .
+
+lex:operatesIn a owl:ObjectProperty ;
+    rdfs:domain lex:Regulator ;
+    rdfs:range  lex:Jurisdiction .
+
+###  Legal instruments  ###
+
+lex:LegalInstrument a owl:Class ;
+    rdfs:comment "Statute, regulation, circular, guidance, ruling, or enforcement order." .
+
+lex:Statute            rdfs:subClassOf lex:LegalInstrument .
+lex:Regulation         rdfs:subClassOf lex:LegalInstrument .
+lex:Circular           rdfs:subClassOf lex:LegalInstrument .
+lex:Guidance           rdfs:subClassOf lex:LegalInstrument .
+lex:Ruling             rdfs:subClassOf lex:LegalInstrument .
+lex:EnforcementAction  rdfs:subClassOf lex:LegalInstrument .
+
+lex:issuedBy a owl:ObjectProperty ;
+    rdfs:domain lex:LegalInstrument ;
+    rdfs:range  lex:Regulator .
+
+lex:appliesIn a owl:ObjectProperty ;
+    rdfs:domain lex:LegalInstrument ;
+    rdfs:range  lex:Jurisdiction .
+
+lex:supersedes a owl:ObjectProperty ;
+    rdfs:domain lex:LegalInstrument ;
+    rdfs:range  lex:LegalInstrument .
+
+###  Sources & provenance  ###
+
+lex:Source a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A specific publication carrying a legal instrument or claim. Always primary." .
+
+lex:sourceUrl       a owl:DatatypeProperty ; rdfs:domain lex:Source ; rdfs:range xsd:anyURI .
+lex:retrievedAt     a owl:DatatypeProperty ; rdfs:domain lex:Source ; rdfs:range xsd:dateTime .
+lex:sha256          a owl:DatatypeProperty ; rdfs:domain lex:Source ; rdfs:range xsd:string .
+lex:snapshotPath    a owl:DatatypeProperty ; rdfs:domain lex:Source ; rdfs:range xsd:string .
+lex:pinpoint        a owl:DatatypeProperty ; rdfs:range  xsd:string ;
+    rdfs:comment "Pinpoint citation, e.g. 'Art. 11 §2', 'p. 14', '§3.2.2'." .
+lex:language        a owl:DatatypeProperty ; rdfs:range  xsd:string .
+
+###  Tokens & issuers  ###
+
+lex:Token a owl:Class ;
+    rdfs:comment "A specific crypto-asset instance (BTC, USDC, ...). See token-taxonomy.ttl for class hierarchy." .
+
+lex:Issuer a owl:Class .
+
+lex:issuedToken a owl:ObjectProperty ;
+    rdfs:domain lex:Issuer ;
+    rdfs:range  lex:Token .
+
+lex:tokenSymbol     a owl:DatatypeProperty ; rdfs:domain lex:Token ; rdfs:range xsd:string .
+lex:contractAddress a owl:DatatypeProperty ; rdfs:domain lex:Token ; rdfs:range xsd:string .
+lex:chain           a owl:DatatypeProperty ; rdfs:domain lex:Token ; rdfs:range xsd:string .
+lex:launchedAt      a owl:DatatypeProperty ; rdfs:domain lex:Token ; rdfs:range xsd:date .
+
+###  Classification machinery  ###
+
+lex:AssetClass a owl:Class ;
+    rdfs:comment "A regulatory category that a token may be classified as in a given jurisdiction." .
+
+lex:ClassificationTest a owl:Class ;
+    rdfs:comment "A legal test applied to determine an AssetClass (e.g., Howey test, FINMA functional test)." .
+
+lex:ClassificationOutcome a owl:Class ;
+    rdfs:comment "A reified classification: token T is class C in jurisdiction J during [validFrom, validTo], per source S." .
+
+lex:classifies          a owl:ObjectProperty ; rdfs:domain lex:ClassificationOutcome ; rdfs:range lex:Token .
+lex:classifiedAs        a owl:ObjectProperty ; rdfs:domain lex:ClassificationOutcome ; rdfs:range lex:AssetClass .
+lex:inJurisdiction      a owl:ObjectProperty ; rdfs:domain lex:ClassificationOutcome ; rdfs:range lex:Jurisdiction .
+lex:appliedTest         a owl:ObjectProperty ; rdfs:domain lex:ClassificationOutcome ; rdfs:range lex:ClassificationTest .
+lex:reasoning           a owl:DatatypeProperty ; rdfs:domain lex:ClassificationOutcome ; rdfs:range xsd:string .
+
+###  Obligations  ###
+
+lex:Obligation a owl:Class ;
+    rdfs:comment "A legal duty triggered by a classification (license, prospectus, AML, reserve, etc.)." .
+
+lex:Licensing       rdfs:subClassOf lex:Obligation .
+lex:Disclosure      rdfs:subClassOf lex:Obligation .  ## prospectus / whitepaper
+lex:AMLCompliance   rdfs:subClassOf lex:Obligation .
+lex:ReserveBacking  rdfs:subClassOf lex:Obligation .
+lex:Custody         rdfs:subClassOf lex:Obligation .
+lex:Audit           rdfs:subClassOf lex:Obligation .
+lex:CapitalRequirement rdfs:subClassOf lex:Obligation .
+lex:MarketingRestriction rdfs:subClassOf lex:Obligation .
+lex:Reporting       rdfs:subClassOf lex:Obligation .
+
+lex:triggers a owl:ObjectProperty ;
+    rdfs:domain lex:AssetClass ;
+    rdfs:range  lex:Obligation ;
+    rdfs:comment "AssetClass X triggers Obligation Y in some jurisdiction (qualified via reified statement)." .
+
+###  Enforcement & cases  ###
+
+lex:Case a owl:Class .
+lex:Party a owl:Class .
+lex:Penalty a owl:Class .
+
+lex:caseInvolves    a owl:ObjectProperty ; rdfs:domain lex:Case ; rdfs:range lex:Party .
+lex:caseAgainst     a owl:ObjectProperty ; rdfs:domain lex:EnforcementAction ; rdfs:range lex:Party .
+lex:caseRegardingToken a owl:ObjectProperty ; rdfs:domain lex:Case ; rdfs:range lex:Token .
+lex:penalty         a owl:ObjectProperty ; rdfs:domain lex:Case ; rdfs:range lex:Penalty .
+lex:penaltyAmount   a owl:DatatypeProperty ; rdfs:domain lex:Penalty ; rdfs:range xsd:decimal .
+lex:penaltyCurrency a owl:DatatypeProperty ; rdfs:domain lex:Penalty ; rdfs:range xsd:string .
+lex:caseDate        a owl:DatatypeProperty ; rdfs:domain lex:Case ; rdfs:range xsd:date .
+lex:caseHolding     a owl:DatatypeProperty ; rdfs:domain lex:Case ; rdfs:range xsd:string .
+
+###  Bitemporal & provenance properties  ###
+
+lex:validFrom       a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:comment "When the claim begins to apply in the world (valid time)." .
+lex:validTo         a owl:DatatypeProperty ; rdfs:range xsd:date .
+lex:recordedAt      a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:comment "When the claim was added to lexcodex (transaction time)." .
+lex:withdrawnBy     a owl:ObjectProperty ;
+    rdfs:comment "Points to the claim that withdraws/corrects this one. Original is retained." .
+lex:confidence      a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "One of: llm-draft, reviewed, verified, contested." .
+lex:reviewedBy      a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+###  Disclaimer  ###
+
+lex:Disclaimer a owl:Class ;
+    rdfs:comment "Pinned reminder that lexcodex is not legal advice. Every API response and UI page MUST surface one." .
+
+lex:disclaimerText a owl:DatatypeProperty ; rdfs:domain lex:Disclaimer ; rdfs:range xsd:string .

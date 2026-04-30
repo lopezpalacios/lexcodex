@@ -1,0 +1,96 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+
+###  SHACL constraints. Validation enforced in CI on every PR.
+
+lex:SourceShape a sh:NodeShape ;
+    sh:targetClass lex:Source ;
+    sh:property [
+        sh:path lex:sourceUrl ;
+        sh:datatype xsd:anyURI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "lex:Source must declare a sourceUrl." ;
+    ] ;
+    sh:property [
+        sh:path lex:retrievedAt ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:message "lex:Source must declare retrievedAt timestamp." ;
+    ] ;
+    sh:property [
+        sh:path lex:sha256 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-f0-9]{64}$" ;
+        sh:minCount 1 ;
+        sh:message "lex:Source must declare a 64-char lowercase sha256." ;
+    ] .
+
+lex:ClassificationOutcomeShape a sh:NodeShape ;
+    sh:targetClass lex:ClassificationOutcome ;
+    sh:property [
+        sh:path lex:classifies ;
+        sh:class lex:Token ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ClassificationOutcome must classify exactly one Token." ;
+    ] ;
+    sh:property [
+        sh:path lex:classifiedAs ;
+        sh:class lex:AssetClass ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ClassificationOutcome must point to exactly one AssetClass." ;
+    ] ;
+    sh:property [
+        sh:path lex:inJurisdiction ;
+        sh:class lex:Jurisdiction ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ClassificationOutcome must be scoped to exactly one Jurisdiction." ;
+    ] ;
+    sh:property [
+        sh:path lex:validFrom ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+        sh:message "ClassificationOutcome must declare validFrom." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:class lex:Source ;
+        sh:minCount 1 ;
+        sh:message "Every ClassificationOutcome must cite at least one Source." ;
+    ] ;
+    sh:property [
+        sh:path lex:confidence ;
+        sh:datatype xsd:string ;
+        sh:in ( "llm-draft" "reviewed" "verified" "contested" ) ;
+        sh:minCount 1 ;
+        sh:message "Confidence must be one of: llm-draft, reviewed, verified, contested." ;
+    ] .
+
+lex:TokenShape a sh:NodeShape ;
+    sh:targetClass lex:Token ;
+    sh:property [
+        sh:path lex:tokenSymbol ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+lex:LegalInstrumentShape a sh:NodeShape ;
+    sh:targetClass lex:LegalInstrument ;
+    sh:property [
+        sh:path lex:appliesIn ;
+        sh:class lex:Jurisdiction ;
+        sh:minCount 1 ;
+        sh:message "Every LegalInstrument must be scoped to a Jurisdiction." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:class lex:Source ;
+        sh:minCount 1 ;
+        sh:message "Every LegalInstrument must cite a Source." ;
+    ] .

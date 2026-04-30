@@ -1,0 +1,9 @@
+@prefix lex:  <https://lexcodex.org/ontology#> .
+@prefix tok:  <https://lexcodex.org/token/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+tok:btc a lex:Token ;
+    lex:tokenSymbol "BTC" ;
+    lex:chain       "bitcoin" ;
+    lex:launchedAt  "2009-01-03"^^xsd:date ;
+    lex:recordedAt  "2026-04-30T00:00:00Z"^^xsd:dateTime .

@@ -1,0 +1,35 @@
+# Build artifacts
+build/*
+!build/.gitkeep
+
+# Raw doc snapshots — store in R2/LFS, not git
+snapshots/blobs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / SvelteKit
+node_modules/
+site/.svelte-kit/
+site/build/
+site/dist/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

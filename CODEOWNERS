@@ -1,0 +1,10 @@
+# lexcodex code owners
+# Until per-jurisdiction maintainers join, all changes route to the project lead.
+
+*                       @jesuslopezpalacios
+ontology/               @jesuslopezpalacios
+jurisdictions/ch/       @jesuslopezpalacios
+jurisdictions/eu/       @jesuslopezpalacios
+jurisdictions/us/       @jesuslopezpalacios
+jurisdictions/sg/       @jesuslopezpalacios
+jurisdictions/hk/       @jesuslopezpalacios

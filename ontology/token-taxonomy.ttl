@@ -1,0 +1,106 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+###  Top-level (jurisdiction-neutral) AssetClass hierarchy.
+###  Jurisdiction-specific subclasses live in jurisdictions/<j>/instruments/*.ttl
+###  and link via skos:closeMatch / skos:exactMatch to these.
+
+lex:CryptoAsset a owl:Class ;
+    rdfs:subClassOf lex:AssetClass ;
+    skos:prefLabel "Crypto-asset"@en ;
+    rdfs:comment "Root class of all digital assets recorded on a distributed ledger." .
+
+###  Payment / currency-like  ###
+
+lex:PaymentToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:prefLabel "Payment token"@en ;
+    rdfs:comment "Intended primarily as a means of payment. Native, non-pegged. BTC, LTC, etc." .
+
+###  Utility  ###
+
+lex:UtilityToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:prefLabel "Utility token"@en ;
+    rdfs:comment "Provides access to a digital service or platform. No investment expectation." .
+
+###  Security / asset-backed financial instrument  ###
+
+lex:SecurityToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:prefLabel "Security token"@en ;
+    skos:altLabel "Asset token"@en ;
+    rdfs:comment "Represents a financial instrument: equity, debt, fund unit, derivative." .
+
+lex:EquityToken     rdfs:subClassOf lex:SecurityToken .
+lex:DebtToken       rdfs:subClassOf lex:SecurityToken .
+lex:FundToken       rdfs:subClassOf lex:SecurityToken .
+lex:DerivativeToken rdfs:subClassOf lex:SecurityToken .
+
+###  Stablecoins  ###
+
+lex:Stablecoin a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:prefLabel "Stablecoin"@en ;
+    rdfs:comment "Crypto-asset that aims to maintain a stable value against a reference asset or basket." .
+
+lex:FiatBackedStablecoin a owl:Class ;
+    rdfs:subClassOf lex:Stablecoin ;
+    skos:prefLabel "Fiat-backed stablecoin"@en ;
+    rdfs:comment "Backed 1:1 by reserves in a single fiat currency. USDC, USDT, EURC, ..." .
+
+lex:AssetBackedStablecoin a owl:Class ;
+    rdfs:subClassOf lex:Stablecoin ;
+    skos:prefLabel "Asset-referenced stablecoin"@en ;
+    rdfs:comment "Backed by a basket of assets, commodities, or currencies." .
+
+lex:AlgorithmicStablecoin a owl:Class ;
+    rdfs:subClassOf lex:Stablecoin ;
+    rdfs:comment "Maintains peg via on-chain algorithmic mechanisms, no full reserve backing." .
+
+###  NFT  ###
+
+lex:NFT a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:prefLabel "Non-fungible token"@en ;
+    rdfs:comment "Unique, non-fungible token. Some jurisdictions carve NFTs out of crypto-asset rules." .
+
+lex:CollectibleNFT  rdfs:subClassOf lex:NFT .
+lex:UtilityNFT      rdfs:subClassOf lex:NFT .
+lex:FractionalNFT   rdfs:subClassOf lex:NFT .
+
+###  Governance & DAO  ###
+
+lex:GovernanceToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    rdfs:comment "Confers voting rights in a protocol or DAO. Often dual-classified as security depending on facts." .
+
+###  DeFi derivatives  ###
+
+lex:WrappedToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    rdfs:comment "Tokenized representation of another asset (WBTC, wETH, ...)." .
+
+lex:LiquidStakingToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    skos:altLabel "LST"@en ;
+    rdfs:comment "Receipt token for staked crypto, e.g. stETH, rETH." .
+
+lex:LiquidRestakingToken a owl:Class ;
+    rdfs:subClassOf lex:LiquidStakingToken ;
+    skos:altLabel "LRT"@en .
+
+###  CBDC (separate branch — not strictly a crypto-asset under most regimes)  ###
+
+lex:CBDC a owl:Class ;
+    rdfs:subClassOf lex:AssetClass ;
+    skos:prefLabel "Central bank digital currency"@en ;
+    rdfs:comment "Digital liability of a central bank. Legal status differs from private crypto-assets." .
+
+###  Hybrid handling  ###
+
+lex:HybridToken a owl:Class ;
+    rdfs:subClassOf lex:CryptoAsset ;
+    rdfs:comment "Token exhibiting features of multiple categories. Classification depends on jurisdictional functional test." .
