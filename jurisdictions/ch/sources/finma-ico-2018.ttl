@@ -1,0 +1,15 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix src:    <https://lexcodex.org/ch/source/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Snapshot policy: blob storage (R2) not yet provisioned. Hash recorded
+# from canonical FINMA-hosted PDF on 2026-04-30 so the manifest can be
+# verified once the bucket goes live. Do not move this hash without
+# refetching and recomputing.
+
+src:finma-ico-2018 a lex:Source ;
+    lex:sourceUrl    "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/1bewilligung/fintech/wegleitung-ico.pdf"^^xsd:anyURI ;
+    lex:retrievedAt  "2026-04-30T10:06:00Z"^^xsd:dateTime ;
+    lex:sha256       "f49200997405996b4de88d1f1adf95b15df43054741ed61f3197791236554faf" ;
+    lex:snapshotPath "ch/finma-ico-2018.pdf" ;
+    lex:language     "en" .

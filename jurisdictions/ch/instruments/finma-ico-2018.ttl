@@ -1,0 +1,56 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix ch:     <https://lexcodex.org/ch/> .
+@prefix inst:   <https://lexcodex.org/ch/instrument/> .
+@prefix src:    <https://lexcodex.org/ch/source/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+###  FINMA ICO Guidelines, 16 February 2018  ###
+
+inst:finma-ico-2018 a lex:Guidance ;
+    rdfs:label "Guidelines for enquiries regarding the regulatory framework for initial coin offerings (ICOs)"@en ;
+    skos:notation "FINMA ICO Guidelines (2018)" ;
+    lex:issuedBy   ch:finma ;
+    lex:appliesIn  ch:jurisdiction ;
+    lex:validFrom  "2018-02-16"^^xsd:date ;
+    lex:recordedAt "2026-04-30T10:06:00Z"^^xsd:dateTime ;
+    lex:confidence "verified" ;
+    prov:wasDerivedFrom src:finma-ico-2018 ;
+    rdfs:comment "Establishes FINMA's three-category functional framework for tokens: payment, utility, and asset tokens, with hybrid combinations possible." .
+
+###  CH-specific AssetClass subtypes (FINMA functional categories)
+###  Linked to neutral lexcodex classes via SKOS.
+
+ch:FinmaPaymentToken a owl:Class ;
+    rdfs:subClassOf lex:AssetClass ;
+    skos:prefLabel "FINMA payment token (Zahlungs-Token)"@en ;
+    skos:closeMatch lex:PaymentToken ;
+    rdfs:isDefinedBy inst:finma-ico-2018 ;
+    rdfs:comment "Token intended as a means of payment for acquiring goods or services, or as a means of money or value transfer. Per FINMA ICO Guidelines §3.2.1." .
+
+ch:FinmaUtilityToken a owl:Class ;
+    rdfs:subClassOf lex:AssetClass ;
+    skos:prefLabel "FINMA utility token (Nutzungs-Token)"@en ;
+    skos:closeMatch lex:UtilityToken ;
+    rdfs:isDefinedBy inst:finma-ico-2018 ;
+    rdfs:comment "Token intended to provide digital access to an application or service. Per FINMA ICO Guidelines §3.2.2." .
+
+ch:FinmaAssetToken a owl:Class ;
+    rdfs:subClassOf lex:AssetClass ;
+    skos:prefLabel "FINMA asset token (Anlage-Token)"@en ;
+    skos:closeMatch lex:SecurityToken ;
+    rdfs:isDefinedBy inst:finma-ico-2018 ;
+    rdfs:comment "Token representing assets such as a debt or equity claim against the issuer, or rights to dividends or interest payments. Treated as a security under Swiss law. Per FINMA ICO Guidelines §3.2.3." .
+
+###  Obligations triggered (CH).
+
+inst:finma-ico-2018 lex:triggers
+    [ a lex:AMLCompliance ;
+      rdfs:comment "Payment tokens trigger Swiss AMLA obligations on issuers and intermediaries." ],
+    [ a lex:Disclosure ;
+      rdfs:comment "Asset tokens trigger prospectus and securities law obligations." ],
+    [ a lex:Licensing ;
+      rdfs:comment "Issuance and trading of asset tokens may require securities firm or banking licence depending on facts." ] .

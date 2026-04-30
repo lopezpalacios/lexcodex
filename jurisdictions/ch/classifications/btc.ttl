@@ -1,0 +1,19 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix ch:     <https://lexcodex.org/ch/> .
+@prefix tok:    <https://lexcodex.org/token/> .
+@prefix src:    <https://lexcodex.org/ch/source/> .
+@prefix cls:    <https://lexcodex.org/ch/classification/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+cls:btc-ch-2018 a lex:ClassificationOutcome ;
+    lex:classifies     tok:btc ;
+    lex:classifiedAs   ch:FinmaPaymentToken ;
+    lex:inJurisdiction ch:jurisdiction ;
+    lex:validFrom      "2018-02-16"^^xsd:date ;
+    lex:recordedAt     "2026-04-30T10:06:00Z"^^xsd:dateTime ;
+    lex:confidence     "verified" ;
+    prov:wasDerivedFrom src:finma-ico-2018 ;
+    lex:reasoning "Bitcoin functions purely as means of payment with no claim against any issuer and no granted utility. FINMA ICO Guidelines explicitly cite Bitcoin as the canonical example of a payment token (§3.2.1)." ;
+    rdfs:comment "Pinpoint: FINMA ICO Guidelines, 16 February 2018, §3.2.1." .

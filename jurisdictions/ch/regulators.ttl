@@ -1,0 +1,21 @@
+@prefix lex:    <https://lexcodex.org/ontology#> .
+@prefix ch:     <https://lexcodex.org/ch/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+ch:jurisdiction a lex:Jurisdiction ;
+    rdfs:label "Switzerland"@en, "Schweiz"@de, "Suisse"@fr, "Svizzera"@it ;
+    skos:notation "CH" ;
+    skos:altLabel "Swiss Confederation"@en, "Confédération suisse"@fr .
+
+ch:finma a lex:Regulator ;
+    rdfs:label "Swiss Financial Market Supervisory Authority"@en,
+               "Eidgenössische Finanzmarktaufsicht"@de,
+               "Autorité fédérale de surveillance des marchés financiers"@fr ;
+    skos:notation "FINMA" ;
+    lex:operatesIn ch:jurisdiction .
+
+ch:snb a lex:Regulator ;
+    rdfs:label "Swiss National Bank"@en, "Schweizerische Nationalbank"@de ;
+    skos:notation "SNB" ;
+    lex:operatesIn ch:jurisdiction .
